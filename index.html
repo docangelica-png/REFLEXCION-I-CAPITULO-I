@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítulo 1: Para Reflexionar</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 30px 15px;
+    background: linear-gradient(180deg, #dcecfb 0%, #f4f8fc 55%, #f9ebd2 100%);
+    font-family: Georgia, serif; color: #0f2547;
+    display: flex; justify-content: center; overflow-x: hidden;
+  }
+  .mariposa-fondo {
+    position: fixed; font-size: 22px; pointer-events: none;
+    animation: volarMariposa 11s infinite ease-in-out; opacity: 0.55; z-index: 1;
+  }
+  @keyframes volarMariposa {
+    0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+    50% { transform: translate(25px, -35px) rotate(12deg); }
+  }
+  .hoja {
+    background: linear-gradient(180deg, #ffffff 0%, #fffdf8 80%, #fdf5e6 100%);
+    max-width: 730px; width: 100%; padding: 38px 32px; border-radius: 22px;
+    border: 2px solid #d4af37; position: relative; z-index: 2;
+    box-shadow: 0 18px 45px rgba(15, 37, 71, 0.14), inset 0 0 0 5px #fff, inset 0 0 0 6px #2b74c7;
+  }
+  .barra {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 12px;
+    border-bottom: 1px solid #d8e6f5;
+  }
+  .cap-tag { font-size: 13px; font-weight: bold; color: #1d5ca8; letter-spacing: 1px; }
+  .barra input {
+    border: 1.5px solid #b8d0eb; border-radius: 20px; padding: 7px 15px;
+    font-family: Georgia, serif; font-size: 13.5px; width: 230px; outline: none; background: #f8fbff;
+  }
+  .barra input:focus { border-color: #d4af37; background: #fff; }
+  .cabecera { text-align: center; margin-bottom: 26px; }
+  .sello {
+    display: inline-block; padding: 5px 20px; border-radius: 30px;
+    background: linear-gradient(135deg, #eef5fc, #fff7e2);
+    border: 1.5px solid #d4af37; color: #0f2547;
+    font-size: 12px; letter-spacing: 2px; font-weight: bold;
+  }
+  h1 { font-size: 36px; color: #0f2547; margin: 10px 0 4px 0; letter-spacing: 1px; }
+  .adorno { color: #d4af37; font-size: 22px; margin: 6px 0; }
+  .saludo { font-size: 17px; color: #1d5ca8; font-weight: bold; margin-bottom: 6px; }
+  .intro { font-size: 15.5px; color: #264269; max-width: 530px; margin: 0 auto; line-height: 1.55; font-style: italic; }
+
+  .tarjeta {
+    background: rgba(255, 255, 255, 0.92); border: 1.5px solid #b8d0eb;
+    border-radius: 15px; padding: 18px 20px; margin-bottom: 18px; transition: 0.35s;
+  }
+  .tarjeta:focus-within {
+    border-color: #d4af37; background: #ffffff;
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28); transform: translateY(-2px);
+  }
+  .enc { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .tit { display: flex; align-items: center; gap: 12px; font-weight: bold; font-size: 16px; color: #0f2547; }
+  .perla-dorada {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff6d6, #d4af37);
+    border: 1.5px solid #9e7316; color: #0f2547;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: bold;
+  }
+  .btn-l {
+    background: #f4f8fd; border: 1.5px solid #2b74c7; color: #0f2547;
+    padding: 5px 13px; border-radius: 20px; font-family: Georgia, serif;
+    font-size: 12.5px; font-weight: bold; cursor: pointer; transition: 0.25s;
+  }
+  .btn-l:hover { background: #e1eefb; border-color: #d4af37; }
+  textarea {
+    width: 100%; min-height: 80px; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid #c5d9f0; font-family: Georgia, serif; font-size: 15px;
+    color: #0f2547; outline: none; resize: vertical; background: #fcfdff;
+  }
+  textarea:focus { border-color: #d4af37; background: #ffffff; }
+
+  .sorpresa {
+    display: none; background: linear-gradient(135deg, #eef6fd, #fff7e4);
+    border: 2px solid #d4af37; border-radius: 16px; padding: 20px;
+    margin: 20px 0; text-align: center; box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+  }
+  .pie { text-align: center; margin-top: 22px; }
+  .btn {
+    background: linear-gradient(135deg, #1d5ca8, #0f2547); color: #fff;
+    border: 1.5px solid #d4af37; padding: 14px 28px; font-family: Georgia, serif;
+    font-size: 15.5px; font-weight: bold; border-radius: 40px; cursor: pointer; margin: 5px;
+    box-shadow: 0 6px 18px rgba(15, 37, 71, 0.25);
+  }
+  .btn-sec {
+    background: #fff; color: #0f2547; border: 1.5px solid #2b74c7;
+    padding: 13px 24px; font-family: Georgia, serif; font-size: 15px;
+    font-weight: bold; border-radius: 40px; cursor: pointer; margin: 5px;
+  }
+  .btn:hover, .btn-sec:hover { transform: scale(1.03); }
+  .volver { font-size: 13px; color: #4b6587; margin-top: 12px; font-style: italic; }
+  .chispa { position: fixed; pointer-events: none; font-size: 22px; animation: volar 1.2s ease-out forwards; z-index: 9999; }
+  @keyframes volar { 0% { transform: translate(0,0) scale(0.5); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1.4); opacity: 0; } }
+  @media print { body { background: #fff; padding: 0; } .hoja { box-shadow: none; } .pie, .btn-l, .mariposa-fondo { display: none; } .barra input { border: none; font-weight: bold; } }
+</style>
+</head>
+<body>
+<div class="mariposa-fondo" style="top:12%; left:6%;">🦋</div>
+<div class="mariposa-fondo" style="top:28%; right:7%; animation-delay:3s;">✨</div>
+<div class="mariposa-fondo" style="bottom:18%; left:8%; animation-delay:5s;">🦋</div>
+<div class="mariposa-fondo" style="bottom:25%; right:6%; animation-delay:2s;">✨</div>
+
+<div class="hoja">
+  <div class="barra">
+    <div class="cap-tag">✦ CAPÍTULO 1: EL CAMINO DEL AUTOCONOCIMIENTO</div>
+    <input type="text" id="nom" placeholder="Escribe tu nombre aquí..." oninput="saludar()">
+  </div>
+  <div class="cabecera">
+    <div class="sello">🦋 TALLER INTERACTIVO 🦋</div>
+    <h1>PARA REFLEXIONAR</h1>
+    <div class="adorno">❧ ♡ ❧</div>
+    <div class="saludo" id="sal"></div>
+    <p class="intro">Tómate unos minutos para pensar en estas preguntas. Si lo deseas, escribe tus respuestas y escúchalas en voz alta:</p>
+  </div>
+
+  <div class="tarjeta">
+    <div class="enc"><div class="tit"><div class="perla-dorada">1</div>¿Qué experiencia de mi vida me ha dejado una enseñanza importante?</div><button class="btn-l" onclick="leer('p1')">🔊 Escuchar</button></div>
+    <textarea id="p1" placeholder="Escribe aquí tu reflexión..."></textarea>
+  </div>
+  <div class="tarjeta">
+    <div class="enc"><div class="tit"><div class="perla-dorada">2</div>¿Qué ha cambiado en mí con el paso de los años?</div><button class="btn-l" onclick="leer('p2')">🔊 Escuchar</button></div>
+    <textarea id="p2" placeholder="Escribe aquí tu reflexión..."></textarea>
+  </div>
+  <div class="tarjeta">
+    <div class="enc"><div class="tit"><div class="perla-dorada">3</div>¿Qué aspecto de mí quisiera comprender mejor?</div><button class="btn-l" onclick="leer('p3')">🔊 Escuchar</button></div>
+    <textarea id="p3" placeholder="Escribe aquí tu reflexión..."></textarea>
+  </div>
+  <div class="tarjeta">
+    <div class="enc"><div class="tit"><div class="perla-dorada">4</div>¿Hay algo en mi vida que me gustaría hacer de otra manera?</div><button class="btn-l" onclick="leer('p4')">🔊 Escuchar</button></div>
+    <textarea id="p4" placeholder="Escribe aquí tu reflexión..."></textarea>
+  </div>
+
+  <div class="sorpresa" id="sor">
+    <h3 id="tsor" style="margin:0 0 6px 0; color:#0f2547;">🦋 ¡Maravilloso paso en tu camino de autoconocimiento! 🦋</h3>
+    <p style="margin:0; font-style:italic; color:#264269;">“Cada paso consciente hacia tu interior ilumina todo tu horizonte.”</p>
+  </div>
+
+  <div class="pie">
+    <button class="btn-sec" onclick="leerTodo(event)">🔊 Escuchar mis reflexiones</button>
+    <button class="btn" onclick="guardar(event)">✨ Finalizar y Guardar en PDF ✨</button>
+    <div class="volver">Cuando termines, cierra esta ventana para volver a tu libro.</div>
+  </div>
+</div>
+<script>
+  function saludar() {
+    var n = document.getElementById('nom').value.trim();
+    document.getElementById('sal').textContent = n ? 'Bienvenido(a) a tu camino de autoconocimiento, ' + n : '';
+  }
+  function leer(id) {
+    var v = document.getElementById(id).value.trim();
+    hablar(v ? v : 'Aún no has escrito tu respuesta aquí.');
+  }
+  function leerTodo(e) {
+    brillo(e);
+    var r = ['p1','p2','p3','p4'].map(function(i){ return document.getElementById(i).value.trim(); }).filter(Boolean);
+    hablar(r.length ? r.join('. ') : 'Escribe primero tus reflexiones para poder escucharlas.');
+  }
+  function hablar(txt) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      var m = new SpeechSynthesisUtterance(txt);
+      var voces = window.speechSynthesis.getVoices();
+      var latina = voces.find(function(v){ return v.lang.indexOf('es-MX') > -1 || v.lang.indexOf('es-CO') > -1 || v.lang.indexOf('es-US') > -1 || v.name.indexOf('Sabina') > -1 || v.name.indexOf('Paulina') > -1; });
+      if (latina) m.voice = latina;
+      m.lang = 'es-MX'; m.rate = 0.88; m.pitch = 1.05;
+      window.speechSynthesis.speak(m);
+    }
+  }
+  if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); }
+  function brillo(e) {
+    var ic = ['🦋','✨','⭐','💛'];
+    for (var i = 0; i < 22; i++) {
+      var s = document.createElement('div'); s.className = 'chispa';
+      s.textContent = ic[i % 4]; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+      var a = Math.random() * 6.28, d = 60 + Math.random() * 130;
+      s.style.setProperty('--x', Math.cos(a) * d + 'px'); s.style.setProperty('--y', Math.sin(a) * d + 'px');
+      document.body.appendChild(s); setTimeout(function(el){ el.remove(); }, 1150, s);
+    }
+  }
+  function guardar(e) {
+    brillo(e);
+    var n = document.getElementById('nom').value.trim();
